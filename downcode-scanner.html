@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Downcode Scanner | MarginSignal OS</title>
+<meta name="description" content="See, payer by payer, how often your level 4 and 5 visits were paid at a lower level, with a rough estimate of the dollar difference. Your 835 files are read in your browser and never uploaded. A screen, not a coding audit.">
+<link rel="canonical" href="https://www.marginsignalos.com/downcode-scanner">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginSignal OS">
+<meta property="og:url" content="https://www.marginsignalos.com/downcode-scanner">
+<meta property="og:title" content="Free Downcode Scanner">
+<meta property="og:description" content="See, payer by payer, how often your level 4 and 5 visits were paid at a lower level. Your 835 files are read in your browser and never uploaded. A screen, not a coding audit.">
+<meta property="og:image" content="https://www.marginsignalos.com/assets/og/downcode-scanner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='4' y='24' font-size='22' font-weight='bold' fill='%23F97316'>M</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, private by design
+   IDEA: an auditor's scan of the practice's own remittance files, done on their desk
+   PICTURE: the live payer scorecard, with payer rows as bars of the downcode rate
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the finding; Red Hat Display + Red Hat Text
+   LAYOUT: title band with the drop zone, then result tiles, the scorecard, findings, and a next step */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);--muted:light-dark(#4a5878,#a7b2cc);--panel:light-dark(#f3f5fa,#0f1c3d);--line:light-dark(#d9deea,#22305a);--hit:#e0115f;--ok:light-dark(#2e7d5b,#5fc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:#0b1f4b;color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.brand{font-family:"Red Hat Display";font-weight:700;font-size:14px;opacity:.85;margin-bottom:18px}
+.brand a{color:inherit;text-decoration:none}
+.lede{color:#d6def0;margin:14px 0 0;max-width:34em}
+.priv{margin-top:14px;font-size:14px;color:#b9c4de}
+.drop{border:2px dashed #7f93c4;border-radius:14px;padding:28px;text-align:center;background:#12285c}
+.drop.on{border-color:#fff;background:#183372}
+.drop b{display:block;font-family:"Red Hat Display";font-size:20px;margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+button,.file{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;cursor:pointer}
+.file{display:inline-flex;align-items:center;background:var(--hit);color:#fff}
+.ghost{background:transparent;color:#fff;border:1px solid #9fb0d8}
+button:focus-visible,.file:focus-within{outline:3px solid #fff;outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.status{margin-top:12px;font-size:14px;color:#d6def0;min-height:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:var(--panel);border-radius:12px;padding:16px}
+.kpi b{display:block;font-family:"Red Hat Display";font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--muted)}
+.kpi.hit b{color:var(--hit)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--muted)}
+.bar.flag i{background:var(--hit)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--hit);border-radius:4px;padding:1px 6px;margin-left:6px}
+.scroll{overflow-x:auto}
+.empty{color:var(--muted);background:var(--panel);border-radius:12px;padding:24px}
+.next{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.next p{margin:0 0 8px}
+.next a{color:inherit}
+.copy{background:#0b1f4b;color:#fff}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+#results{display:none}
+@media(max-width:860px){.top .wrap,.next{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <div>
+      <div class="brand"><a href="/">MarginSignal OS</a> · Free Downcode Scanner</div>
+      <h1>See which payers are downcoding your visits</h1>
+      <p class="lede">Drop in your 835 remittance files. In seconds you get each payer's rate of downcoded level 4–5 visits, denials that came with no specific reason, and an estimate of the dollars involved.</p>
+      <p class="priv">Your files are read inside this browser tab and are never uploaded or sent anywhere. Close the tab and they're gone.</p>
+    </div>
+    <div class="drop" id="drop">
+      <b>Drop .835 files here</b>
+      <span>or choose them from your computer. Any number of files is fine.</span>
+      <div class="btns">
+        <label class="file">Choose files<input id="pick" type="file" multiple accept=".835,.txt,.edi,.x12,.dat"></label>
+        <button class="ghost" id="demo" type="button">Try sample data</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <h2>Payer scorecard</h2>
+    <div class="scroll"><table class="stack" id="score"></table></div>
+    <h2 style="margin-top:32px">Findings</h2>
+    <div class="scroll"><table class="stack" id="finds"></table></div>
+    <p class="note" id="findnote"></p>
+  </div>
+</section>
+
+<section class="band" id="nextband" style="display:none">
+  <div class="wrap next">
+    <div>
+      <h2>Want the evidence, not just the scan?</h2>
+      <p>The full <a href="/payer-decision-audit">Payer Decision Audit</a> adds certified-coder review, mapping to state rules such as Georgia SB 444, appeal-ready drafts and a tamper-evident evidence pack. Free for three Georgia design partners, under a BAA.</p>
+      <p class="note">Copying the summary takes payer-level counts only. No claim numbers or patient data are included.</p>
+    </div>
+    <div>
+      <button class="copy" id="copy" type="button">Copy summary to email us</button>
+      <p class="note">Send it to brandon@marginsignalos.com</p>
+      <p class="note" id="copied" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap note">A screening tool, not legal advice or a coding audit. Whether a visit's documentation supports the billed level takes certified-coder review. MarginSignal OS LLC · Lawrenceville, Georgia.</div></section>
+
+<script>
+{
+const FAM={"99202":["new",0],"99203":["new",1],"99204":["new",2],"99205":["new",3],"99211":["est",0],"99212":["est",1],"99213":["est",2],"99214":["est",3],"99215":["est",4],"99242":["con",0],"99243":["con",1],"99244":["con",2],"99245":["con",3]};
+const HIGH=new Set(["99204","99205","99214","99215","99244","99245"]);
+const GENERIC=new Set(["16","50","96","197","252"]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+let lastCards=[];
+
+function parse835(text,name){
+  text=text.replace(/^\uFEFF/,"").trim();
+  if(!text.startsWith("ISA")) throw new Error(name+": not an X12 file");
+  const el=text[3], comp=text.length>105?text[104]:":", term=text.length>105?text[105]:"~";
+  const segs=text.split(term).map(s=>s.replace(/[\r\n]/g,"").trim()).filter(Boolean);
+  let payer="", claim=null, line=null; const lines=[];
+  const proc=c=>{const p=(c||"").split(comp);return p.length>1?p[1]:p[0];};
+  for(const raw of segs){
+    const e=raw.split(el), t=e[0];
+    if(t==="N1"&&e[1]==="PR") payer=e[2]||"Unknown payer";
+    else if(t==="CLP"){claim={id:e[1],status:e[2]};line=null;}
+    else if(t==="SVC"&&claim){
+      const paidCode=proc(e[1]); const sub=e[6]?proc(e[6]):paidCode;
+      line={payer,claim:claim.id,sub,paidCode,billed:+e[2]||0,paid:+e[3]||0,carcs:[],rarcs:[]};lines.push(line);
+    }
+    else if(t==="CAS"&&line){for(let i=2;i<e.length;i+=3){if(e[i]&&e[i+1]&&e[i]!=="45"&&e[1]!=="PR")line.carcs.push(e[i]);}}
+    else if(t==="LQ"&&line&&e[1]==="HE") line.rarcs.push(e[2]);
+  }
+  if(!payer) throw new Error(name+": no payer found");
+  return lines;
+}
+
+function z(x1,n1,x2,n2){if(!n1||!n2)return 0;const p=(x1+x2)/(n1+n2);const se=Math.sqrt(p*(1-p)*(1/n1+1/n2));return se?((x1/n1)-(x2/n2))/se:0;}
+
+function analyze(lines){
+  const avg={},avgAll={};
+  for(const l of lines){ if(l.sub===l.paidCode&&l.paid>0){
+    const k=l.payer+"|"+l.sub;(avg[k]=avg[k]||[0,0]);avg[k][0]+=l.paid;avg[k][1]++;
+    (avgAll[l.sub]=avgAll[l.sub]||[0,0]);avgAll[l.sub][0]+=l.paid;avgAll[l.sub][1]++;}}
+  const ref=(p,c)=>{const a=avg[p+"|"+c]||avgAll[c];return a?a[0]/a[1]:null;};
+  const st={},finds=[];
+  for(const l of lines){
+    const s=st[l.payer]=st[l.payer]||{lines:0,high:0,dc:0,generic:0,amt:0};
+    s.lines++; if(HIGH.has(l.sub)) s.high++;
+    const a=FAM[l.sub],b=FAM[l.paidCode];
+    if(l.sub!==l.paidCode&&a&&b&&a[0]===b[0]&&b[1]<a[1]){
+      const r=ref(l.payer,l.sub); const gap=r!=null?Math.max(0,r-l.paid):0;
+      if(HIGH.has(l.sub)) s.dc++; s.amt+=gap;
+      finds.push({payer:l.payer,claim:l.claim,type:"Downcode",detail:`Billed ${l.sub}, paid as ${l.paidCode}`,codes:l.carcs.join(", ")||"none",amt:gap});
+    } else if(l.paid===0&&l.carcs.some(c=>GENERIC.has(c))&&!l.rarcs.length){
+      const r=ref(l.payer,l.sub)||0; s.generic++; s.amt+=r;
+      finds.push({payer:l.payer,claim:l.claim,type:"No specific reason",detail:`Denied ${l.sub} with no remark code`,codes:l.carcs.join(", "),amt:r});
+    }
+  }
+  const payers=Object.keys(st);
+  const cards=payers.map(p=>{const s=st[p];let ox=0,on=0;for(const q of payers)if(q!==p){ox+=st[q].dc;on+=st[q].high;}
+    const rate=s.high?s.dc/s.high:0, zz=z(s.dc,s.high,ox,on);
+    return {payer:p,...s,rate,z:zz,flag:zz>=3&&rate>=0.05&&s.high>=20};}).sort((a,b)=>b.amt-a.amt);
+  return {cards,finds:finds.sort((a,b)=>b.amt-a.amt),lines:lines.length};
+}
+
+function render(res,label){
+  lastCards=res.cards;
+  const total=res.cards.reduce((t,c)=>t+c.amt,0), flagged=res.cards.filter(c=>c.flag).length;
+  const dcs=res.finds.filter(f=>f.type==="Downcode").length, gen=res.finds.length-dcs;
+  $("kpis").innerHTML=[[money(total),"estimated at issue",1],[flagged,"payers with a downcode pattern",flagged>0],[dcs,"downcoded visits",0],[gen,"denials with no specific reason",0]]
+    .map(([v,l,h])=>`<div class="kpi${h?" hit":""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const max=Math.max(0.01,...res.cards.map(c=>c.rate));
+  $("score").innerHTML=`<thead><tr><th>Payer</th><th>Level 4–5 visits</th><th>Downcode rate</th><th>z vs other payers</th><th>No-reason denials</th><th>Est. at issue</th></tr></thead><tbody>`+
+    res.cards.map(c=>`<tr><td>${esc(c.payer)}${c.flag?'<span class="tag">Pattern</span>':""}</td><td class="n">${c.high}</td><td class="n">${(c.rate*100).toFixed(1)}%<div class="bar${c.flag?" flag":""}"><i style="width:${(c.rate/max*100).toFixed(0)}%"></i></div></td><td class="n">${c.z.toFixed(1)}</td><td class="n">${c.generic}</td><td class="n">${money(c.amt)}</td></tr>`).join("")+"</tbody>";
+  const top=res.finds.slice(0,25);
+  $("finds").innerHTML=top.length?`<thead><tr><th>Payer</th><th>Claim</th><th>Finding</th><th>Detail</th><th>Reason codes</th><th>Est. at issue</th></tr></thead><tbody>`+
+    top.map(f=>`<tr><td>${esc(f.payer)}</td><td>${esc(f.claim)}</td><td>${esc(f.type)}</td><td>${esc(f.detail)}</td><td>${esc(f.codes)}</td><td class="n">${money(f.amt)}</td></tr>`).join("")+"</tbody>":"";
+  $("findnote").textContent=res.finds.length?`Showing the ${top.length} largest of ${res.finds.length} findings from ${res.lines.toLocaleString("en-US")} service lines. ${label}`:`No downcodes or no-reason denials found in ${res.lines} service lines. ${label}`;
+  $("results").style.display="block"; $("nextband").style.display="block";
+  $("results").scrollIntoView({behavior:"smooth"});
+}
+
+async function handle(files){
+  const all=[];let bad=0;
+  for(const f of files){try{all.push(...parse835(await f.text(),f.name));}catch(e){bad++;}}
+  if(!all.length){$("status").textContent="No readable 835 data found in those files.";return;}
+  $("status").textContent=`Read ${files.length-bad} of ${files.length} files.`+(bad?` ${bad} could not be read as 835s.`:"");
+  render(analyze(all),"From your files, processed on this device.");
+}
+
+function sample(){
+  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const fee={"99213":93,"99214":131,"99215":185,"99204":168,"99205":221,"99203":112,"99244":190,"99243":128};
+  const lower={"99214":"99213","99215":"99214","99204":"99203","99205":"99204","99244":"99243"};
+  const mix=["99213","99213","99213","99214","99214","99214","99214","99215","99204","99205","99244"];
+  const prof={"PAYER ALPHA (sample)":[.28,.01],"PAYER BRAVO (sample)":[.03,.01],"PAYER CHARLIE (sample)":[.04,.09]};
+  const files=[];let n=0;
+  for(const [p,[dc,gd]] of Object.entries(prof)){
+    const segs=["ISA*00*          *00*          *ZZ*SAMPLE         *ZZ*SAMPLE         *261128*1200*^*00501*000000001*0*T*:","ST*835*0001","N1*PR*"+p];
+    for(let i=0;i<220;i++){const c=mix[Math.floor(rnd()*mix.length)];let pc=c,paid=fee[c],cas=[],rarc="";const r=rnd();
+      if(lower[c]&&r<dc){pc=lower[c];paid=fee[pc];cas.push("CAS*CO*150*"+(fee[c]-fee[pc]));}
+      else if(r>1-gd){paid=0;cas.push("CAS*CO*"+["16","50","197"][Math.floor(rnd()*3)]+"*"+fee[c]);}
+      segs.push(`CLP*S${String(++n).padStart(5,"0")}*1*${fee[c]*1.6}*${paid}*0*12*REF${n}`,`SVC*HC:${pc}*${fee[c]*1.6}*${paid}**1`+(pc!==c?`*HC:${c}`:""),...cas);}
+    segs.push("SE*1*0001","IEA*1*000000001");files.push(segs.join("~")+"~");}
+  const all=files.flatMap((t,i)=>parse835(t,"sample"+i));
+  $("status").textContent="Loaded synthetic sample data: three fictional payers, 660 visits.";
+  render(analyze(all),"Synthetic sample data, not real claims.");
+}
+
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("on");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("on");}));
+drop.addEventListener("drop",e=>{if(e.dataTransfer.files.length)handle([...e.dataTransfer.files]);});
+$("pick").addEventListener("change",e=>{if(e.target.files.length)handle([...e.target.files]);});
+$("demo").addEventListener("click",sample);
+$("copy").addEventListener("click",async()=>{
+  const txt="Downcode scanner summary (payer-level counts only)\n"+lastCards.map(c=>`${c.payer}: ${c.high} level 4-5 visits, ${(c.rate*100).toFixed(1)}% downcoded, z=${c.z.toFixed(1)}, ${c.generic} no-reason denials, est. ${money(c.amt)} at issue`).join("\n");
+  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied. Paste it into an email to brandon@marginsignalos.com.";}
+  catch(e){$("copied").textContent="Your browser blocked copying. Select and copy the scorecard table instead.";}
+});
+}
+</script>
+</body>
+</html>
